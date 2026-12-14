@@ -1,0 +1,78 @@
+// create user
+app.post("/user", async (req, res, next) => {
+  try {
+    const user = await User.create({ name: "", age: 10 });
+    console.log("user", user);
+    res.send({ message: "post user", user });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// patch user
+app.patch("/user/:id", async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    console.log("id", id);
+    const user = await User.findByIdAndUpdate(
+      id,
+      { name: "gupta" },
+      { new: true },
+    );
+    console.log("user", user);
+    res.send({ message: "patch user", user });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// put user
+app.put("/user/:id", async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    console.log("id", id);
+    const user = await User.findOneAndReplace(
+      { _id: id },
+      { name: "gupta" },
+      { new: true },
+    );
+    console.log("user", user);
+    res.send({ message: "put user", user });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// get all user
+app.get("/user", async (req, res, next) => {
+  try {
+    const users = await User.find();
+    res.send({ message: "get all users", users });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// get single user
+app.get("/user/:id", async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    console.log("id", id);
+    const user = await User.findById(id);
+    res.send({ message: "get user", user });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// delete single user
+app.delete("/user/:id", async (req, res, next) => {
+  try {
+    const id = req.params.id;
+    console.log("id", id);
+    const user = await User.findByIdAndDelete(id);
+    res.send({ message: "delete user", user });
+  } catch (error) {
+    next(error);
+  }
+});
