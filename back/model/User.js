@@ -5,7 +5,16 @@ const userSchema = new mongoose.Schema(
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
   },
-  { timestamps: true },
+  {
+    // toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  },
 );
 
-export const User = mongoose.model("user", userSchema);
+userSchema.virtual("orders", {
+  ref: "Order",
+  localField: "_id",
+  foreignField: "userId",
+});
+
+export const User = mongoose.model("User", userSchema);
